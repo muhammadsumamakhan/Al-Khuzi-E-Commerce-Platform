@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* #FFFFFF White */
+    --foreground: 0 0% 14%; /* #242424 Charcoal */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 14%;
+    --primary: 37 39% 44%; /* #9C7A45 Deep Champagne Gold */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 56% 96%; /* #FBF7F0 Champagne White */
+    --secondary-foreground: 35 38% 30%;
+    --muted: 38 40% 94%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 38 46% 69%; /* #D4B98A Champagne Gold */
+    --accent-foreground: 35 38% 20%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 45% 88%;
+    --input: 38 45% 88%;
+    --ring: 38 46% 69%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-[#FFFFFF] text-charcoal antialiased selection:bg-accent/20 selection:text-primary;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom Luxury Islamic Accents */
+.islamic-pattern {
+  background-color: #9C7A45;
+  background-image: radial-gradient(#D4B98A 0.75px, transparent 0.75px), radial-gradient(#D4B98A 0.75px, #9C7A45 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #e4c77d 0%, #D4B98A 50%, #9e7b2e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-shimmer {
+  border-image: linear-gradient(to right, #D4B98A, #f3ebd1, #D4B98A) 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF7F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4B98A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9C7A45;
+}
+
+/* Smooth Luxury Button & Card Micro-Interactions */
+button, a, input, select {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:active:not(:disabled), a:active {
+  transform: scale(0.98);
+}
+
+.luxury-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(156, 122, 69, 0.16), 0 6px 12px -4px rgba(156, 122, 69, 0.06);
+}
