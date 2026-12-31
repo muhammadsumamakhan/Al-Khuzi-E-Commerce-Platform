@@ -16,11 +16,19 @@ import {
   AlertCircle,
   CheckCircle2,
   Phone,
+  Copy,
+  Check,
+  Package,
+  ShoppingBag,
+  Sparkles,
+  Download,
 } from "lucide-react";
+import confetti from "canvas-confetti";
 import { useCart } from "@/context/cart-context";
 import { useAuth } from "@/context/auth-context";
 import { formatPrice } from "@/lib/utils";
 import { processCheckout } from "@/app/actions/checkout";
+import { OrderTrackingModal } from "@/components/common/order-tracking-modal";
 
 const checkoutFormSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -55,6 +63,19 @@ const PAKISTAN_CITIES = [
   "Other City",
 ];
 
+interface PlacedOrderPopupData {
+  orderNumber: string;
+  customerName: string;
+  customerPhone: string;
+  orderDate: string;
+  productSummary: string;
+  totalQuantity: number;
+  totalAmount: number;
+  paymentMethodLabel: string;
+  deliveryAddress: string;
+  itemsList: Array<{ title: string; variant?: string | null; quantity: number }>;
+}
+
 export function CheckoutForm() {
   const router = useRouter();
   const { items, subtotal, discountAmount, shippingFee, totalAmount, appliedCoupon, clearCart } =
@@ -63,6 +84,9 @@ export function CheckoutForm() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [placedOrder, setPlacedOrder] = useState<PlacedOrderPopupData | null>(null);
+  const [copiedId, setCopiedId] = useState(false);
+  const [showTrackingModal, setShowTrackingModal] = useState(false);
 
   const {
     register,
@@ -107,8 +131,63 @@ export function CheckoutForm() {
       });
 
       if (response.success && response.orderNumber) {
+        // Snapshot order details before clearing cart so the Thank You popup displays everything cleanly
+        const totalQty = items.reduce((sum, it) => sum + it.quantity, 0);
+        const productSummary =
+          items.length === 1
+            ? `${items[0].product.title}${items[0].variant ? ` (${items[0].variant.title})` : ""}`
+            : items
+                .map((it) => `${it.product.title} ×${it.quantity}`)
+                .join(", ");
+
+        // Build clean delivery address without duplicating city/Pakistan
+        const addrRaw = data.addressLine1.trim();
+        const addrLower = addrRaw.toLowerCase();
+        const addrParts = [addrRaw];
+        if (data.city && !addrLower.includes(data.city.toLowerCase())) {
+          addrParts.push(data.city);
+        }
+        if (!addrLower.includes("pakistan")) {
+          addrParts.push("Pakistan");
+        }
+
+        setPlacedOrder({
+          orderNumber: response.orderNumber,
+          customerName: data.fullName,
+          customerPhone: data.phoneNumber,
+          orderDate: new Date().toLocaleDateString("en-PK", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+          productSummary,
+          totalQuantity: totalQty,
+          totalAmount: response.totalAmount ?? totalAmount,
+          paymentMethodLabel:
+            data.paymentMethod === "bank_transfer"
+              ? "Bank Transfer"
+              : "Cash on Delivery",
+          deliveryAddress: addrParts.join(", "),
+          itemsList: items.map((it) => ({
+            title: it.product.title,
+            variant: it.variant?.title || null,
+            quantity: it.quantity,
+          })),
+        });
+
         clearCart();
-        router.push(`/checkout/order-success/${response.orderNumber}`);
+
+        // Celebratory champagne gold confetti burst
+        try {
+          confetti({
+            particleCount: 70,
+            spread: 65,
+            origin: { y: 0.55 },
+            colors: ["#9C7A45", "#D4B98A", "#E2CBA0", "#10B981"],
+          });
+        } catch {}
       } else {
         setServerError(response.error || "Failed to place order. Please try again.");
       }
@@ -118,6 +197,306 @@ export function CheckoutForm() {
       setIsSubmitting(false);
     }
   };
+
+  const handleCopyOrderNumber = () => {
+    if (!placedOrder) return;
+    navigator.clipboard?.writeText(placedOrder.orderNumber);
+    setCopiedId(true);
+    setTimeout(() => setCopiedId(false), 2000);
+  };
+
+  // Generate & download a crisp branded AL-KHUZI Order Receipt PNG
+  const handleDownloadReceipt = () => {
+    if (!placedOrder) return;
+    const canvas = document.createElement("canvas");
+    const width = 900;
+    const height = 1040;
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    // Background
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, width, height);
+
+    // Outer Champagne Border
+    ctx.strokeStyle = "#D4B98A";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, width - 40, height - 40);
+
+    // Top Header Banner
+    const grad = ctx.createLinearGradient(0, 20, width, 200);
+    grad.addColorStop(0, "#9C7A45");
+    grad.addColorStop(0.5, "#876838");
+    grad.addColorStop(1, "#9C7A45");
+    ctx.fillStyle = grad;
+    ctx.fillRect(20, 20, width - 40, 175);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.textAlign = "center";
+    ctx.font = "bold 44px Georgia, serif";
+    ctx.fillText("AL-KHUZI", width / 2, 95);
+
+    ctx.fillStyle = "#E2CBA0";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText("OFFICIAL ORDER RECEIPT", width / 2, 130);
+
+    ctx.fillStyle = "#FBF7F0";
+    ctx.font = "15px sans-serif";
+    ctx.fillText("Thank you for your order!", width / 2, 165);
+
+    // Order Tracking Box
+    ctx.fillStyle = "#FBF7F0";
+    ctx.fillRect(60, 225, width - 120, 90);
+    ctx.strokeStyle = "#EFE4D2";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(60, 225, width - 120, 90);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#9C7A45";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText("ORDER TRACKING ID", 90, 258);
+
+    ctx.fillStyle = "#242424";
+    ctx.font = "bold 28px monospace";
+    ctx.fillText(`#${placedOrder.orderNumber}`, 90, 296);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#7A7568";
+    ctx.font = "14px sans-serif";
+    ctx.fillText(placedOrder.orderDate, width - 90, 278);
+
+    // Word-wrap helper
+    const drawWrappedRow = (label: string, value: string, startY: number, isBoldGold = false) => {
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#7A7568";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(label, 70, startY);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = isBoldGold ? "#9C7A45" : "#242424";
+      ctx.font = isBoldGold ? "bold 24px sans-serif" : "600 17px sans-serif";
+
+      const maxW = 470;
+      const words = value.split(" ");
+      let line = "";
+      const lines: string[] = [];
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+
+      lines.forEach((l, i) => {
+        ctx.fillText(l, width - 70, startY + i * 26);
+      });
+
+      const endY = startY + (lines.length - 1) * 26 + 24;
+      ctx.strokeStyle = "#F3ECE0";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(70, endY);
+      ctx.lineTo(width - 70, endY);
+      ctx.stroke();
+
+      return endY + 38;
+    };
+
+    let y = 370;
+    y = drawWrappedRow("Customer Name", placedOrder.customerName, y);
+    y = drawWrappedRow("Phone Number", placedOrder.customerPhone, y);
+    y = drawWrappedRow("Product(s)", placedOrder.productSummary, y);
+    y = drawWrappedRow("Total Quantity", String(placedOrder.totalQuantity), y);
+    y = drawWrappedRow("Payment Method", placedOrder.paymentMethodLabel, y);
+    y = drawWrappedRow("Delivery Address", placedOrder.deliveryAddress, y);
+    y = drawWrappedRow(
+      "Total Amount",
+      `Rs. ${Math.round(placedOrder.totalAmount).toLocaleString("en-PK")}`,
+      y + 6,
+      true
+    );
+
+    // Status Pill
+    ctx.fillStyle = "#ECFDF5";
+    ctx.fillRect(60, height - 185, width - 120, 68);
+    ctx.strokeStyle = "#A7F3D0";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(60, height - 185, width - 120, 68);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#065F46";
+    ctx.font = "bold 18px sans-serif";
+    ctx.fillText("Order Placed Successfully", width / 2, height - 154);
+    ctx.font = "14px sans-serif";
+    ctx.fillText("Thank you for shopping with AL-KHUZI!", width / 2, height - 130);
+
+    // Footer
+    ctx.fillStyle = "#7A7568";
+    ctx.font = "13px sans-serif";
+    ctx.fillText(
+      "AL-KHUZI  •  support@al-khuzi.com  •  +92 300 8472910",
+      width / 2,
+      height - 60
+    );
+
+    const link = document.createElement("a");
+    link.download = `AL-KHUZI-Receipt-${placedOrder.orderNumber}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  // Show Ultra-Compact Thank You & Order Tracking Popup Modal after placing order
+  if (placedOrder) {
+    if (showTrackingModal) {
+      return (
+        <OrderTrackingModal
+          isOpen={true}
+          onClose={() => setShowTrackingModal(false)}
+          initialOrderNumber={placedOrder.orderNumber}
+        />
+      );
+    }
+
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="relative bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-[#EFE4D2] animate-in zoom-in-95 duration-200">
+          {/* Sleek Compact Header */}
+          <div className="bg-gradient-to-r from-[#9C7A45] via-[#876838] to-[#9C7A45] px-4 py-3 text-center text-white">
+            <div className="flex items-center justify-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-[#E2CBA0] shrink-0" />
+              <h2 className="font-serif text-lg sm:text-xl font-bold tracking-tight">
+                Thank you for your order!
+              </h2>
+            </div>
+            <p className="text-[11px] text-[#FBF7F0]/90 mt-0.5">
+              Hello <strong>{placedOrder.customerName}</strong>, your order has been placed successfully.
+            </p>
+          </div>
+
+          {/* Ultra-Compact Body */}
+          <div className="p-3.5 sm:p-4 space-y-2.5">
+            {/* Order Tracking Number Bar */}
+            <div className="flex items-center justify-between bg-[#FBF7F0] border border-[#EFE4D2] rounded-xl px-3 py-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#9C7A45]">
+                  Order Tracking:
+                </span>
+                <span className="font-mono text-sm font-extrabold text-[#242424]">
+                  #{placedOrder.orderNumber}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyOrderNumber}
+                className="px-2 py-1 rounded-md bg-white border border-[#EFE4D2] hover:border-[#9C7A45] text-[10px] font-semibold text-[#9C7A45] flex items-center gap-1 active:scale-95 transition-all"
+              >
+                {copiedId ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-600" /> Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" /> Copy
+                  </>
+                )}
+              </button>
+            </div>
+
+            {/* Compact Order Details Card */}
+            <div className="rounded-xl border border-[#EFE4D2] bg-white p-3 space-y-1.5 text-[11px] sm:text-xs">
+              <div className="flex items-center justify-between pb-1 border-b border-[#EFE4D2]">
+                <h3 className="font-serif text-xs font-bold text-[#9C7A45] flex items-center gap-1.5">
+                  <Package className="w-3.5 h-3.5 text-[#9C7A45]" />
+                  Order Details
+                </h3>
+                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  Order Placed Successfully
+                </span>
+              </div>
+
+              <div className="space-y-1 text-[#242424]">
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#7A7568] shrink-0">Product:</span>
+                  <span className="font-semibold text-right line-clamp-1">
+                    {placedOrder.productSummary}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 pt-0.5">
+                  <div className="flex justify-between">
+                    <span className="text-[#7A7568]">Quantity:</span>
+                    <span className="font-semibold">{placedOrder.totalQuantity}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#7A7568]">Total:</span>
+                    <span className="font-extrabold text-[#9C7A45]">
+                      Rs. {Math.round(placedOrder.totalAmount).toLocaleString("en-PK")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#7A7568] shrink-0">Payment:</span>
+                  <span className="font-semibold text-right">
+                    {placedOrder.paymentMethodLabel}
+                  </span>
+                </div>
+
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#7A7568] shrink-0">Delivery Address:</span>
+                  <span className="font-medium text-right line-clamp-1 max-w-[230px]">
+                    {placedOrder.deliveryAddress}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons: Download Receipt + Track Order + Shop More */}
+            <div className="space-y-1.5 pt-0.5">
+              <button
+                type="button"
+                onClick={handleDownloadReceipt}
+                className="w-full py-2.5 px-4 bg-[#9C7A45] hover:bg-[#876838] text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all"
+              >
+                <Download className="w-3.5 h-3.5 text-[#E2CBA0]" />
+                <span>Download Receipt</span>
+              </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowTrackingModal(true)}
+                  className="w-full py-2 px-3 border border-[#D4B98A] bg-[#FBF7F0] hover:bg-white text-[#9C7A45] font-bold text-[11px] uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <Truck className="w-3.5 h-3.5" />
+                  <span>Track Order</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => router.push("/shop")}
+                  className="w-full py-2 px-3 border border-[#EFE4D2] bg-white hover:bg-[#FBF7F0] text-[#242424] font-bold text-[11px] uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 text-[#9C7A45]" />
+                  <span>Shop More</span>
+                </button>
+              </div>
+
+              <p className="text-center text-[10px] text-[#7A7568] pt-0.5">
+                Thank you for shopping with AL-KHUZI!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

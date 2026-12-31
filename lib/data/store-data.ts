@@ -587,14 +587,19 @@ export async function getOrders(): Promise<Order[]> {
 }
 
 export async function getOrderById(idOrNumber: string): Promise<Order | null> {
+  const clean = idOrNumber.replace(/^#/, "").trim();
+  const isUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      clean
+    );
+
   if (isSupabaseConfigured()) {
     try {
       const supabase = createClient();
-      const { data, error } = await supabase
-        .from("orders")
-        .select(`*, items:order_items(*)`)
-        .or(`id.eq.${idOrNumber},order_number.eq.${idOrNumber}`)
-        .single();
+      const query = supabase.from("orders").select(`*, items:order_items(*)`);
+      const { data, error } = isUuid
+        ? await query.eq("id", clean).maybeSingle()
+        : await query.ilike("order_number", clean).maybeSingle();
       if (!error && data) return data as Order;
     } catch (e) {
       console.warn("Supabase getOrderById fallback:", e);
@@ -602,7 +607,8 @@ export async function getOrderById(idOrNumber: string): Promise<Order | null> {
   }
 
   const found = runtimeOrders.find(
-    (o) => o.id === idOrNumber || o.order_number === idOrNumber
+    (o) =>
+      o.id === clean || o.order_number.toLowerCase() === clean.toLowerCase()
   );
   return found || null;
 }

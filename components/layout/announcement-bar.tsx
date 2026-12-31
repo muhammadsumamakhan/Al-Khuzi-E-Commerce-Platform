@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Truck, ChevronDown, Check, Package, Zap, Sparkles } from "lucide-react";
+import { Truck, Package, Zap, Sparkles } from "lucide-react";
+import { OrderTrackingModal } from "@/components/common/order-tracking-modal";
 
 const DEFAULT_ANNOUNCEMENTS = [
   { icon: "truck", text: "Nationwide delivery across Pakistan" },
@@ -26,10 +27,7 @@ export function AnnouncementBar({
   text?: string;
   phone?: string;
 }) {
-  const [currency, setCurrency] = useState("PKR");
-  const [currencyOpen, setCurrencyOpen] = useState(false);
-
-  // Build marquee items — always include user's core delivery carousel items
+  const [trackingOpen, setTrackingOpen] = useState(false);
   const items = DEFAULT_ANNOUNCEMENTS;
 
   const renderTrack = (keyPrefix: string) => (
@@ -73,21 +71,15 @@ export function AnnouncementBar({
           </div>
         </div>
 
-        {/* Right: Quick utility links & currency */}
+        {/* Right: Quick utility links */}
         <div className="hidden md:flex items-center gap-3 text-[11px] text-[#FBF7F0]/95 shrink-0 pl-3 border-l border-[#FBF7F0]/20">
-          <Link
-            href="/#track-order"
+          <button
+            type="button"
+            onClick={() => setTrackingOpen(true)}
             className="hover:text-[#E2CBA0] transition-colors whitespace-nowrap"
           >
             Track Order
-          </Link>
-          <span className="text-[#FBF7F0]/30">|</span>
-          <Link
-            href="/contact"
-            className="hover:text-[#E2CBA0] transition-colors"
-          >
-            Help
-          </Link>
+          </button>
           <span className="text-[#FBF7F0]/30">|</span>
           <Link
             href="/contact"
@@ -95,39 +87,13 @@ export function AnnouncementBar({
           >
             Contact
           </Link>
-          <span className="text-[#FBF7F0]/30">|</span>
-
-          {/* Currency dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => setCurrencyOpen(!currencyOpen)}
-              className="flex items-center gap-1 font-semibold hover:text-[#E2CBA0] transition-colors py-0.5"
-            >
-              <span>{currency}</span>
-              <ChevronDown className="w-3 h-3" />
-            </button>
-            {currencyOpen && (
-              <div className="absolute right-0 top-full mt-1 bg-white text-[#242424] rounded-lg shadow-xl border border-[#EFE4D2] py-1 w-24 z-50 text-xs">
-                {["PKR", "USD", "AED", "SAR"].map((cur) => (
-                  <button
-                    key={cur}
-                    onClick={() => {
-                      setCurrency(cur);
-                      setCurrencyOpen(false);
-                    }}
-                    className="w-full text-left px-3 py-1.5 hover:bg-[#FBF7F0] flex items-center justify-between font-medium"
-                  >
-                    <span>{cur}</span>
-                    {currency === cur && (
-                      <Check className="w-3 h-3 text-[#9C7A45]" />
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </div>
+
+      <OrderTrackingModal
+        isOpen={trackingOpen}
+        onClose={() => setTrackingOpen(false)}
+      />
     </aside>
   );
 }

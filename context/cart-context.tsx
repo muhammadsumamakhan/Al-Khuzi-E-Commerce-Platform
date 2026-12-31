@@ -29,7 +29,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = "alkhuzi_cart_v1";
 const COUPON_STORAGE_KEY = "alkhuzi_coupon_v1";
-const FREE_SHIPPING_THRESHOLD = 3500;
+const FREE_SHIPPING_THRESHOLD = 3000;
 const STANDARD_SHIPPING_FEE = 250;
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
