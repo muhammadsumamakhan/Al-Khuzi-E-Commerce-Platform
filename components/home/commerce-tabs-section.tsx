@@ -70,9 +70,9 @@ export function CommerceTabsSection({
         </div>
       </div>
 
-      {/* Grid of Products */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {displayProducts.slice(0, 8).map((product) => (
+      {/* Grid of Products — 5 per row on desktop */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        {displayProducts.slice(0, 10).map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>

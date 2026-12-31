@@ -4,8 +4,8 @@ import Image from "next/image";
 import { ArrowRight, Leaf, ShieldCheck, Sparkles, Truck } from "lucide-react";
 
 /**
- * Hero banner — uses the brand campaign artwork (public/images/hero-banner.jpg).
- * Pure White + Champagne Gold luxury look.
+ * Hero Section — Crisp Real HTML Typography & Interactive Controls
+ * overlaid seamlessly onto the clean sunlit archway + AL-KHUZI product backdrop.
  */
 export function HeroSection() {
   const trustPills = [
@@ -33,58 +33,111 @@ export function HeroSection() {
 
   return (
     <section className="relative bg-white overflow-hidden">
-      <h1 className="sr-only">
-        AL-KHUZI — Pure Fragrance, Blessed Lifestyle. Premium Islamic collection of
-        Attar, Topi and Tasbih.
-      </h1>
+      {/* Desktop & Tablet Compact Sleek Hero matching original ~1024x426 height */}
+      <div className="relative w-full bg-[#FBF7F0] lg:h-[420px] xl:h-[460px] flex flex-col lg:block overflow-hidden">
+        {/* Background Artwork (Desktop: full-bleed; Mobile: shown neatly below text) */}
+        <div className="hidden lg:block absolute inset-0">
+          <Image
+            src="/images/hero-bg.jpg"
+            alt="AL-KHUZI luxury attar bottles, white embroidered topi, and tasbih on marble"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Subtle left-side radial glow so HTML text stays crystal clear */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(255,253,248,0.82) 0%, rgba(255,253,248,0.58) 38%, rgba(255,253,248,0) 56%)",
+            }}
+          />
+        </div>
 
-      {/* Main Banner Artwork with Interactive Click Hotspots */}
-      <div className="relative w-full aspect-[1024/426] overflow-hidden group">
-        <Image
-          src="/images/hero-banner.jpg"
-          alt="AL-KHUZI pure fragrance, blessed lifestyle collection"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center group-hover:scale-[1.008] transition-transform duration-700 ease-out"
-        />
+        {/* Left Content Column — Left-Aligned Crisp Real HTML Typography */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-0 flex items-center lg:h-full">
+          <div className="w-full lg:w-[52%] flex flex-col items-start text-left space-y-3.5 sm:space-y-4">
+            {/* 1. Categories Eyebrow */}
+            <div className="inline-flex items-center gap-2.5">
+              <span className="h-[2px] w-7 bg-[#9C7A45] rounded-full" />
+              <p className="text-xs sm:text-sm font-bold tracking-[0.28em] text-[#9C7A45] uppercase">
+                ATTAR &nbsp;•&nbsp; TOPI &nbsp;•&nbsp; TASBIH
+              </p>
+            </div>
 
-        {/* Hotspot: Click target over the painted "Shop Now" button */}
-        <Link
-          href="/shop"
-          aria-label="Shop Now"
-          className="absolute rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B98A] transition-all hover:ring-2 hover:ring-[#D4B98A]/60 hover:shadow-lg hover:shadow-[#D4B98A]/30 active:scale-95"
-          style={{ left: "16.5%", top: "67%", width: "12.2%", height: "10.5%" }}
-        />
+            {/* 2. Main Editorial Headline (Larger & Crisp) */}
+            <h1 className="font-serif text-4xl sm:text-5xl xl:text-[54px] font-bold leading-[1.1] tracking-tight text-[#242424]">
+              Pure Fragrance...
+              <span className="block mt-1">
+                <span className="text-[#9C7A45] italic font-serif font-medium">
+                  Blessed
+                </span>{" "}
+                <span className="text-[#242424]">Lifestyle</span>
+              </span>
+            </h1>
 
-        {/* Hotspot: Click target over the product arrangement on the right */}
-        <Link
-          href="/category/attar"
-          aria-label="Explore Pure Attars"
-          className="absolute cursor-pointer"
-          style={{ left: "42%", top: "12%", width: "48%", height: "82%" }}
-        />
+            {/* 3. Subheadline */}
+            <p className="text-sm sm:text-base xl:text-[17px] font-medium text-[#4F473B] max-w-lg leading-relaxed">
+              Premium Islamic Collection for a Peaceful Life
+            </p>
+
+            {/* 4. Interactive Shop Now CTA Button */}
+            <div className="pt-1">
+              <Link
+                href="/shop"
+                className="group inline-flex items-center gap-2.5 px-8 sm:px-9 py-3 sm:py-3.5 bg-gradient-to-r from-[#9C7A45] to-[#876838] hover:from-[#B08D54] hover:to-[#9C7A45] text-white font-semibold text-sm sm:text-[15px] tracking-wide rounded-full border-2 border-[#E2CBA0]/70 shadow-md hover:shadow-xl active:scale-95 transition-all"
+              >
+                <span>Shop Now</span>
+                <ArrowRight className="w-4 h-4 text-[#FBF7F0] group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            {/* 5. Three Signature Badges (Left-aligned, Larger Text) */}
+            <div className="pt-2 flex flex-wrap items-center gap-5 sm:gap-7">
+              <div className="flex items-center gap-2">
+                <Leaf className="w-5 h-5 text-[#9C7A45] stroke-[1.8] shrink-0" />
+                <span className="text-xs sm:text-[13px] font-semibold text-[#242424] leading-tight">
+                  100% Natural Attar
+                </span>
+              </div>
+
+              <span className="hidden sm:block h-5 w-[1px] bg-[#D4B98A]/70" aria-hidden="true" />
+
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#9C7A45] stroke-[1.8] shrink-0" />
+                <span className="text-xs sm:text-[13px] font-semibold text-[#242424] leading-tight">
+                  Premium Quality
+                </span>
+              </div>
+
+              <span className="hidden sm:block h-5 w-[1px] bg-[#D4B98A]/70" aria-hidden="true" />
+
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#9C7A45] stroke-[1.8] shrink-0" />
+                <span className="text-xs sm:text-[13px] font-semibold text-[#242424] leading-tight">
+                  Islamic Essence
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile/Tablet Product Still-Life Showcase (compact height) */}
+        <div className="lg:hidden relative w-full aspect-[16/9] border-t border-[#EFE4D2]">
+          <Image
+            src="/images/hero-bg.jpg"
+            alt="AL-KHUZI luxury attar bottles, white embroidered topi, and tasbih"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right"
+          />
+        </div>
       </div>
 
-      {/* Mobile CTA bar (for phones where painted button is small) */}
-      <div className="sm:hidden flex items-center justify-center gap-3 px-4 py-3 bg-[#FBF7F0] border-b border-[#EFE4D2]">
-        <Link
-          href="/shop"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#9C7A45] hover:bg-[#876838] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm transition-all"
-        >
-          <span>Shop Collection</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
-        <Link
-          href="/category/attar"
-          className="flex-1 inline-flex items-center justify-center px-5 py-2.5 border border-[#D4B98A] text-[#9C7A45] hover:bg-white active:scale-95 text-xs font-bold uppercase tracking-wider rounded-full transition-all"
-        >
-          Explore Attars
-        </Link>
-      </div>
-
-      {/* 4 Brand Pillars Strip (Echoing the Banner's Badges) */}
-      <div className="border-b border-[#EFE4D2] bg-[#FFFFFF]">
+      {/* 4 Brand Pillars Strip */}
+      <div className="border-y border-[#EFE4D2] bg-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {trustPills.map((pill, idx) => {
@@ -101,9 +154,7 @@ export function HeroSection() {
                     <h4 className="text-xs sm:text-sm font-bold text-[#242424] leading-tight">
                       {pill.title}
                     </h4>
-                    <p className="text-[11px] text-[#7A7568]">
-                      {pill.subtitle}
-                    </p>
+                    <p className="text-[11px] text-[#7A7568]">{pill.subtitle}</p>
                   </div>
                 </div>
               );

@@ -94,9 +94,6 @@ export function Footer() {
                 <span className="font-serif text-2xl font-bold tracking-[0.15em] text-white">
                   AL-KHUZI
                 </span>
-                <span className="text-[8px] uppercase tracking-[0.2em] text-[#D4B98A] font-semibold -mt-1">
-                  Islamic Essentials • Timeless Elegance
-                </span>
               </div>
             </div>
             <p className="text-sm text-secondary/75 leading-relaxed pr-4">

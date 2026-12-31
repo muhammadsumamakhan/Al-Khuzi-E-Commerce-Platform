@@ -138,9 +138,6 @@ export function Header() {
               <span className="font-serif text-xl sm:text-2xl font-black tracking-[0.15em] text-[#9C7A45] group-hover:text-[#7A5D33] transition-colors leading-none">
                 AL-KHUZI
               </span>
-              <span className="text-[8px] sm:text-[9px] tracking-[0.22em] text-[#7A7568] font-semibold uppercase mt-1">
-                Islamic Essentials • Timeless Elegance
-              </span>
             </div>
           </Link>
         </div>

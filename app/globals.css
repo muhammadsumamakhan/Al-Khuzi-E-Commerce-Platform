@@ -93,3 +93,23 @@ button:active:not(:disabled), a:active {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px -10px rgba(156, 122, 69, 0.16), 0 6px 12px -4px rgba(156, 122, 69, 0.06);
 }
+
+/* Smooth Infinite Announcement Bar Auto-Carousel */
+@keyframes announcement-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-announcement-marquee {
+  display: flex;
+  width: max-content;
+  animation: announcement-marquee 26s linear infinite;
+}
+
+.animate-announcement-marquee:hover {
+  animation-play-state: paused;
+}
