@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -37,19 +38,18 @@ export function AdminSidebar() {
   return (
     <aside className="w-64 bg-primary text-secondary flex flex-col shrink-0 border-r border-primary-800 min-h-screen">
       {/* Brand & Admin Badge */}
-      <div className="p-5 border-b border-primary-800 flex items-center justify-between">
-        <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-accent text-primary font-serif font-bold text-lg flex items-center justify-center">
-            K
-          </div>
-          <div>
-            <span className="font-serif text-lg font-bold tracking-widest text-white block">
-              AL-KHUZI
-            </span>
-            <span className="text-[10px] tracking-wider text-accent font-semibold uppercase block -mt-1">
-              Admin Portal
-            </span>
-          </div>
+      <div className="px-5 py-4 border-b border-primary-800 flex items-center justify-between">
+        <Link href="/admin" className="flex items-center gap-3 group">
+          <Image
+            src="/images/al-khuzi-logo-light.png"
+            alt="AL-KHUZI"
+            width={650}
+            height={505}
+            className="h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+          />
+          <span className="text-[9px] tracking-widest text-accent font-bold uppercase px-2 py-0.5 rounded-full border border-accent/35 bg-white/5">
+            Admin
+          </span>
         </Link>
       </div>
 

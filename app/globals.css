@@ -113,3 +113,23 @@ button:active:not(:disabled), a:active {
 .animate-announcement-marquee:hover {
   animation-play-state: paused;
 }
+
+/* Branded Page Reload Preloader Progress Bar */
+@keyframes preloader-slide {
+  0% {
+    width: 28%;
+    transform: translateX(-100%);
+  }
+  50% {
+    width: 45%;
+    transform: translateX(70%);
+  }
+  100% {
+    width: 35%;
+    transform: translateX(300%);
+  }
+}
+
+.animate-preloader-slide {
+  animation: preloader-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

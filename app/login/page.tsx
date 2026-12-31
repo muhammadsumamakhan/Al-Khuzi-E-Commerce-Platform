@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   ShieldCheck,
@@ -101,10 +102,15 @@ export default function LoginPage() {
       <main className="flex-1 flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full bg-white rounded-3xl border border-secondary shadow-xl p-8 sm:p-10 space-y-6">
           {/* Header */}
-          <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-xl bg-primary text-accent mx-auto flex items-center justify-center font-serif font-bold text-xl shadow-md">
-              K
-            </div>
+          <div className="text-center space-y-2.5">
+            <Image
+              src="/images/al-khuzi-logo-gold.png"
+              alt="AL-KHUZI"
+              width={650}
+              height={505}
+              priority
+              className="h-20 sm:h-24 w-auto mx-auto object-contain"
+            />
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-primary">
               {isSignUp ? "Create an Account" : "Sign In to AL-KHUZI"}
             </h1>

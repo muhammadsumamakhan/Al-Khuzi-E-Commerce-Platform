@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ShieldCheck,
   Truck,
@@ -77,25 +78,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Info */}
           <div className="md:col-span-4 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#FFFFFF] flex items-center justify-center shrink-0 border border-[#D4B98A]/30">
-                <svg viewBox="0 0 100 100" className="w-6 h-6 text-[#D4B98A]" fill="currentColor">
-                  <path d="M50 10 C48 10 46 14 46 18 C46 22 48 24 50 25 C52 24 54 22 54 18 C54 14 52 10 50 10 Z" fill="#D4B98A" />
-                  <path d="M50 25 C35 30 25 45 25 60 L75 60 C75 45 65 30 50 25 Z" fill="#9C7A45" />
-                  <path d="M22 60 L78 60 L78 65 L22 65 Z" fill="#D4B98A" />
-                  <path d="M25 65 L75 65 L75 85 L25 85 Z" fill="#9C7A45" />
-                  <path d="M30 85 L30 73 C30 70 33 68 36 68 C39 68 42 70 42 73 L42 85 Z" fill="#FFFFFF" />
-                  <path d="M44 85 L44 71 C44 67 47 65 50 65 C53 65 56 67 56 71 L56 85 Z" fill="#D4B98A" />
-                  <path d="M58 85 L58 73 C58 70 61 68 64 68 C67 68 70 70 70 73 L70 85 Z" fill="#FFFFFF" />
-                  <path d="M20 85 L80 85 L80 89 L20 89 Z" fill="#D4B98A" />
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-2xl font-bold tracking-[0.15em] text-white">
-                  AL-KHUZI
-                </span>
-              </div>
-            </div>
+            <Link href="/" className="inline-block group" aria-label="AL-KHUZI Home">
+              <Image
+                src="/images/al-khuzi-logo-light.png"
+                alt="AL-KHUZI"
+                width={650}
+                height={505}
+                className="h-[72px] sm:h-20 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+            </Link>
             <p className="text-sm text-secondary/75 leading-relaxed pr-4">
               AL-KHUZI is a premium international Islamic lifestyle brand dedicated to elevating your everyday worship. We craft timeless Omani kufis, natural fragrant wood tasbihs, and rare artisanal attar oils.
             </p>

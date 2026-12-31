@@ -101,9 +101,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#FFFFFF] border-b border-[#EFE4D2] shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
         {/* Left: Mobile Menu Button & AL-KHUZI Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 lg:justify-self-start">
           <button
             onClick={() => setMobileMenuOpen(true)}
             className="p-1.5 -ml-1.5 rounded-lg text-[#242424] hover:text-[#9C7A45] lg:hidden focus:outline-none"
@@ -112,45 +112,28 @@ export function Header() {
             <Menu className="w-6 h-6" />
           </button>
 
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            {/* Mosque Dome Emblem SVG */}
-            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] flex items-center justify-center shrink-0 border border-[#EFE4D2]">
-              <svg
-                viewBox="0 0 100 100"
-                className="w-7 h-7 text-[#D4B98A]"
-                fill="currentColor"
-              >
-                {/* Islamic Dome & Minaret Silhouette */}
-                <path d="M50 10 C48 10 46 14 46 18 C46 22 48 24 50 25 C52 24 54 22 54 18 C54 14 52 10 50 10 Z" fill="#D4B98A" />
-                <path d="M50 25 C35 30 25 45 25 60 L75 60 C75 45 65 30 50 25 Z" fill="#9C7A45" />
-                <path d="M22 60 L78 60 L78 65 L22 65 Z" fill="#D4B98A" />
-                <path d="M25 65 L75 65 L75 85 L25 85 Z" fill="#9C7A45" />
-                {/* Three Arches */}
-                <path d="M30 85 L30 73 C30 70 33 68 36 68 C39 68 42 70 42 73 L42 85 Z" fill="#FFFFFF" />
-                <path d="M44 85 L44 71 C44 67 47 65 50 65 C53 65 56 67 56 71 L56 85 Z" fill="#D4B98A" />
-                <path d="M58 85 L58 73 C58 70 61 68 64 68 C67 68 70 70 70 73 L70 85 Z" fill="#FFFFFF" />
-                <path d="M20 85 L80 85 L80 89 L20 89 Z" fill="#D4B98A" />
-              </svg>
-            </div>
-
-            <div className="flex flex-col">
-              <span className="font-serif text-xl sm:text-2xl font-black tracking-[0.15em] text-[#9C7A45] group-hover:text-[#7A5D33] transition-colors leading-none">
-                AL-KHUZI
-              </span>
-            </div>
+          {/* Golden Arabic Calligraphy Logo */}
+          <Link href="/" className="flex items-center group shrink-0" aria-label="AL-KHUZI Home">
+            <Image
+              src="/images/al-khuzi-logo-gold.png"
+              alt="AL-KHUZI"
+              width={650}
+              height={505}
+              priority
+              className="h-14 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
           </Link>
         </div>
 
-        {/* Center: Desktop Navigation Bar matching Reference */}
-        <nav className="hidden lg:flex items-center gap-1.5 font-medium text-xs text-[#242424]">
+        {/* Center: Desktop Navigation Bar (Dead-Center & Refined Typography) */}
+        <nav className="hidden lg:flex items-center justify-center lg:justify-self-center gap-1 xl:gap-2.5 font-medium text-[14px] tracking-[0.015em] text-[#242424] whitespace-nowrap">
           {/* Active Home Pill */}
           <Link
             href="/"
-            className={`px-4 py-1.5 rounded-full font-semibold transition-all ${
+            className={`px-5 py-1.5 rounded-full font-semibold transition-all ${
               pathname === "/"
                 ? "bg-[#9C7A45] text-white shadow-xs"
-                : "text-[#242424] hover:text-[#9C7A45] hover:bg-black/5"
+                : "text-[#242424] hover:text-[#9C7A45] hover:bg-[#FBF7F0]"
             }`}
           >
             Home
@@ -164,19 +147,19 @@ export function Header() {
           >
             <Link
               href="/shop"
-              className={`px-3.5 py-1.5 rounded-full flex items-center gap-1 hover:text-[#9C7A45] active:scale-95 transition-all ${
+              className={`px-3.5 py-1.5 rounded-full flex items-center gap-1 hover:text-[#9C7A45] hover:bg-[#FBF7F0] active:scale-95 transition-all ${
                 pathname.startsWith("/shop")
-                  ? "bg-[#9C7A45] text-white font-semibold shadow-2xs"
+                  ? "bg-[#9C7A45] text-white font-semibold shadow-2xs hover:bg-[#876838] hover:text-white"
                   : ""
               }`}
             >
               <span>Shop</span>
-              <ChevronDown className={`w-3 h-3 text-[#7A7568] transition-transform duration-200 ${shopDropdownOpen ? "rotate-180 text-[#9C7A45]" : ""}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-[#7A7568] transition-transform duration-200 ${shopDropdownOpen ? "rotate-180 text-[#9C7A45]" : ""}`} />
             </Link>
 
             {shopDropdownOpen && (
               <div className="absolute top-full left-0 pt-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="w-52 bg-white rounded-2xl shadow-xl border border-[#EFE4D2] py-2 text-xs">
+                <div className="w-52 bg-white rounded-2xl shadow-xl border border-[#EFE4D2] py-2 text-[13px]">
                   <Link
                     href="/shop"
                     className="block px-4 py-2 hover:bg-[#FBF7F0] font-bold text-[#9C7A45] transition-colors"
@@ -213,15 +196,15 @@ export function Header() {
             onMouseLeave={() => setCategoriesDropdownOpen(false)}
           >
             <button
-              className="px-3.5 py-1.5 rounded-full flex items-center gap-1 hover:text-[#9C7A45] active:scale-95 transition-all focus:outline-none"
+              className="px-3.5 py-1.5 rounded-full flex items-center gap-1 hover:text-[#9C7A45] hover:bg-[#FBF7F0] active:scale-95 transition-all focus:outline-none"
             >
               <span>Categories</span>
-              <ChevronDown className={`w-3 h-3 text-[#7A7568] transition-transform duration-200 ${categoriesDropdownOpen ? "rotate-180 text-[#9C7A45]" : ""}`} />
+              <ChevronDown className={`w-3.5 h-3.5 text-[#7A7568] transition-transform duration-200 ${categoriesDropdownOpen ? "rotate-180 text-[#9C7A45]" : ""}`} />
             </button>
 
             {categoriesDropdownOpen && (
               <div className="absolute top-full left-0 pt-1.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="w-56 bg-white rounded-2xl shadow-xl border border-[#EFE4D2] py-2 text-xs">
+                <div className="w-56 bg-white rounded-2xl shadow-xl border border-[#EFE4D2] py-2 text-[13px]">
                   <Link
                     href="/category/islamic-topi"
                     className="block px-4 py-2 hover:bg-[#FBF7F0] text-[#242424] font-medium transition-colors"
@@ -248,32 +231,24 @@ export function Header() {
           {/* About */}
           <Link
             href="/contact#about"
-            className="px-3 py-1.5 rounded-full hover:text-[#9C7A45] transition-colors"
+            className="px-3.5 py-1.5 rounded-full hover:text-[#9C7A45] hover:bg-[#FBF7F0] transition-colors"
           >
             About
-          </Link>
-
-          {/* Blog */}
-          <Link
-            href="/shop"
-            className="px-3 py-1.5 rounded-full hover:text-[#9C7A45] transition-colors"
-          >
-            Blog
           </Link>
 
           {/* Contact */}
           <Link
             href="/contact"
-            className="px-3 py-1.5 rounded-full hover:text-[#9C7A45] transition-colors"
+            className="px-3.5 py-1.5 rounded-full hover:text-[#9C7A45] hover:bg-[#FBF7F0] transition-colors"
           >
             Contact
           </Link>
         </nav>
 
         {/* Right: Pill Search Bar + Account + Wishlist + Cart (Matching Reference) */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 xl:gap-3 lg:justify-self-end">
           {/* Rounded Pill Search Box */}
-          <div ref={searchRef} className="relative hidden md:block w-48 lg:w-60">
+          <div ref={searchRef} className="relative hidden md:block w-44 lg:w-40 xl:w-56">
             <form onSubmit={handleSearchSubmit} className="relative">
               <input
                 type="text"
@@ -449,14 +424,15 @@ export function Header() {
           <div className="relative w-4/5 max-w-sm bg-[#FFFFFF] h-full shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
             <div className="space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-[#EFE4D2]">
-                <div className="flex flex-col">
-                  <span className="font-serif text-xl font-bold tracking-wider text-[#9C7A45]">
-                    AL-KHUZI
-                  </span>
-                  <span className="text-[8px] uppercase tracking-widest text-[#D4B98A] font-bold">
-                    Islamic Essentials
-                  </span>
-                </div>
+                <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                  <Image
+                    src="/images/al-khuzi-logo-gold.png"
+                    alt="AL-KHUZI"
+                    width={650}
+                    height={505}
+                    className="h-14 w-auto object-contain"
+                  />
+                </Link>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-1 rounded-lg text-[#242424] hover:bg-black/5"

@@ -11,7 +11,7 @@ export const initialStoreSettings: StoreSettings = {
   id: "setting-1",
   store_name: "AL-KHUZI",
   tagline: "Elevate Your Everyday Sunnah",
-  logo_url: "/images/al-khuzi-logo.svg",
+  logo_url: "/images/al-khuzi-logo-gold.png",
   contact_email: "support@al-khuzi.com",
   contact_phone: "+92 300 8472910",
   whatsapp_number: "923008472910",

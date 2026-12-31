@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Elevate Your Everyday Sunnah. Handcrafted Topi, artisanal Tasbih, and pure Attar oils.",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/images/al-khuzi-logo-gold.png",
   },
 };
 
@@ -68,6 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="preload" as="image" href="/images/al-khuzi-logo-gold.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

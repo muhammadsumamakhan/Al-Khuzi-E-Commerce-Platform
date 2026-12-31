@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { useAuth } from "@/context/auth-context";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
@@ -76,10 +77,15 @@ export function AdminLayoutClient({
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#FBF7F0] via-white to-[#F5EDE0] p-4">
         <div className="max-w-md w-full bg-white rounded-3xl p-8 sm:p-10 text-charcoal shadow-2xl border border-[#EFE4D2] space-y-6">
-          <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#9C7A45] to-[#7A5D33] text-white mx-auto flex items-center justify-center font-serif font-bold text-2xl shadow-lg">
-              K
-            </div>
+          <div className="text-center space-y-2.5">
+            <Image
+              src="/images/al-khuzi-logo-gold.png"
+              alt="AL-KHUZI"
+              width={650}
+              height={505}
+              priority
+              className="h-20 sm:h-24 w-auto mx-auto object-contain"
+            />
 
             <div className="space-y-1">
               <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-[#9C7A45]">
