@@ -171,7 +171,7 @@ export function ShopContent({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 items-start">
         {/* Desktop Sidebar Filters */}
         <aside className="hidden md:block space-y-6">
           <div className="p-5 bg-white rounded-2xl border border-secondary space-y-6 sticky top-24">
@@ -269,7 +269,7 @@ export function ShopContent({
         </aside>
 
         {/* Product Grid */}
-        <div className="md:col-span-3">
+        <div className="min-w-0">
           {filteredProducts.length === 0 ? (
             <div className="bg-white rounded-2xl border border-secondary p-12 text-center space-y-4">
               <div className="w-16 h-16 rounded-full bg-secondary mx-auto flex items-center justify-center text-primary">
@@ -289,7 +289,7 @@ export function ShopContent({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

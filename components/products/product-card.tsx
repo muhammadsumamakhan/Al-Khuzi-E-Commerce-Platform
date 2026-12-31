@@ -15,7 +15,13 @@ function formatCompactRs(amount: number | null | undefined): string {
   return `Rs ${Math.round(amount).toLocaleString("en-PK")}`;
 }
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  compact = false,
+}: {
+  product: Product;
+  compact?: boolean;
+}) {
   const { addItem } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const [isAdded, setIsAdded] = useState(false);
@@ -77,7 +83,9 @@ export function ProductCard({ product }: { product: Product }) {
         {/* Top Image Area — Full-bleed square matching reference */}
         <Link
           href={`/product/${product.slug}`}
-          className="relative block aspect-square w-full overflow-hidden bg-[#FBF7F0]"
+          className={`relative block ${
+            compact ? "aspect-[5/4]" : "aspect-square"
+          } w-full overflow-hidden bg-[#FBF7F0]`}
         >
           {/* Top-left Badges Overlay (19% OFF, BEST SELLER, Low Stock, Sold Out) */}
           <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
@@ -126,7 +134,11 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
 
         {/* Bottom Content Area — Exact compact layout & height matching reference */}
-        <div className="p-3.5 flex-1 flex flex-col justify-between">
+        <div
+          className={`${
+            compact ? "p-2.5" : "p-3.5"
+          } flex-1 flex flex-col justify-between`}
+        >
           <div>
             {/* 1. Category Label */}
             <p className="text-[10px] font-bold tracking-[0.12em] uppercase text-[#9C7A45] truncate">
@@ -136,13 +148,15 @@ export function ProductCard({ product }: { product: Product }) {
             {/* 2. Product Title (2-line max) */}
             <Link
               href={`/product/${product.slug}`}
-              className="block font-sans text-xs sm:text-[13px] font-bold text-[#1F1F1F] group-hover:text-[#9C7A45] transition-colors leading-snug line-clamp-2 mt-1 min-h-[2.25rem]"
+              className={`block font-sans text-xs sm:text-[13px] font-bold text-[#1F1F1F] group-hover:text-[#9C7A45] transition-colors leading-snug line-clamp-2 ${
+                compact ? "mt-0.5 min-h-[2rem]" : "mt-1 min-h-[2.25rem]"
+              }`}
             >
               {product.title}
             </Link>
 
             {/* 3. Star Rating */}
-            <div className="flex items-center gap-1 mt-1.5">
+            <div className={`flex items-center gap-1 ${compact ? "mt-1" : "mt-1.5"}`}>
               <Star className="w-3.5 h-3.5 fill-[#D4B98A] text-[#D4B98A]" />
               <span className="text-xs font-bold text-[#242424]">
                 {ratingVal}
@@ -152,7 +166,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
 
           {/* 4. Bottom Row: Stacked Price on Left + Wishlist & Cart Icon Buttons on Right */}
-          <div className="mt-3 flex items-end justify-between gap-2">
+          <div className={`${compact ? "mt-2" : "mt-3"} flex items-end justify-between gap-2`}>
             <div className="flex flex-col leading-tight min-w-0">
               <span className="text-sm sm:text-[15px] font-extrabold text-[#1F1F1F] truncate">
                 {formatCompactRs(hasDiscount ? product.sale_price : product.base_price)}
